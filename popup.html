@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identity Sweeper</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Identity Sweeper</h1>
+            <div class="status-indicator" id="status-indicator"></div>
+        </header>
+
+        <section class="section">
+            <h2>User Agent</h2>
+            <div class="control-group">
+                <select id="ua-select">
+                    <option value="default">Default</option>
+                    <option
+                        value="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36">
+                        Chrome (Windows)</option>
+                    <option
+                        value="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36">
+                        Chrome (Mac)</option>
+                    <option
+                        value="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36">
+                        Chrome (Linux)</option>
+                    <option value="Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:109.0) Gecko/20100101 Firefox/121.0">
+                        Firefox (Windows)</option>
+                    <option value="custom">Custom...</option>
+                </select>
+                <input type="text" id="ua-custom" placeholder="Custom User Agent String" style="display: none;">
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Proxy</h2>
+            <div class="control-group">
+                <label class="switch">
+                    <input type="checkbox" id="proxy-enabled">
+                    <span class="slider round"></span>
+                </label>
+                <span class="label-text">Enable Proxy</span>
+            </div>
+            <div class="control-group">
+                <label><input type="checkbox" id="proxy-auto-rotate"> Auto-Rotate (5 min)</label>
+                <button id="rotate-now-btn"
+                    style="width: auto; padding: 5px 10px; font-size: 11px; margin-left: 10px;">Rotate Now</button>
+            </div>
+            <div class="proxy-settings" id="proxy-settings">
+                <div class="input-row">
+                    <select id="proxy-scheme">
+                        <option value="http">HTTP</option>
+                        <option value="https">HTTPS</option>
+                        <option value="socks4">SOCKS4</option>
+                        <option value="socks5">SOCKS5</option>
+                    </select>
+                </div>
+                <div class="input-row">
+                    <input type="text" id="proxy-host" placeholder="Host (IP/Domain)">
+                    <input type="number" id="proxy-port" placeholder="Port">
+                </div>
+                <div class="input-row">
+                    <input type="text" id="proxy-user" placeholder="Username (Optional)">
+                    <input type="password" id="proxy-pass" placeholder="Password (Optional)">
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Fingerprint Spoofing</h2>
+            <div class="control-group">
+                <label><input type="checkbox" id="fp-canvas"> Canvas Noise</label>
+            </div>
+            <div class="control-group">
+                <label><input type="checkbox" id="fp-webgl"> WebGL Noise</label>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>Advanced Anonymity</h2>
+            <div class="control-group">
+                <label><input type="checkbox" id="adv-webrtc" checked> WebRTC Leak Protection</label>
+            </div>
+            <div class="control-group">
+                <label><input type="checkbox" id="adv-timezone" checked> Timezone Spoofing (UTC)</label>
+            </div>
+            <div class="control-group">
+                <label><input type="checkbox" id="adv-geo" checked> Spoof Geolocation (NY)</label>
+            </div>
+        </section>
+
+        <button id="save-btn">Save & Apply</button>
+        <div id="message" class="message"></div>
+    </div>
+    <script src="popup.js"></script>
+</body>
+
+</html>
